@@ -4,6 +4,9 @@ import { cartService } from '../services/cartService';
 import { formatBRL } from '../services/currencyService';
 import { StatusAlert } from '../components/StatusAlert';
 
+const FALLBACK_IMAGE =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><rect width='48' height='48' rx='6' fill='%23e5e7eb'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='10' fill='%236b7280'>Sem foto</text></svg>";
+
 export function CartDetailPage({ rate, isManager, onRequestManager }) {
   const { id } = useParams();
   const [cart, setCart] = useState(null);
@@ -181,6 +184,7 @@ export function CartDetailPage({ rate, isManager, onRequestManager }) {
               <thead>
                 <tr>
                   <th>Cod.</th>
+                  <th>Imagem</th>
                   <th>Produto</th>
                   <th>Preco Unit. (R$)</th>
                   <th>Qtd.</th>
@@ -192,21 +196,46 @@ export function CartDetailPage({ rate, isManager, onRequestManager }) {
               <tbody>
                 {productsList.map((prod, index) => {
                   const itemSubtotal = prod.discountedTotal ?? prod.discountedPrice ?? prod.total ?? 0;
+                  const productTitle = prod.title || `Produto #${prod.id}`;
                   return (
                     <tr key={`${prod.id}-${index}`}>
                       <td>{prod.id}</td>
-                      <td>{prod.title || `Produto #${prod.id}`}</td>
+                      <td>
+                        <img
+                          src={prod.thumbnail || FALLBACK_IMAGE}
+                          alt={productTitle}
+                          className="product-thumb"
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = FALLBACK_IMAGE;
+                          }}
+                        />
+                      </td>
+                      <td>{productTitle}</td>
                       <td>{formatBRL(prod.price, rate)}</td>
                       <td>
                         <div className="qty-controls">
                           {isManager && (
-                            <button type="button" className="btn btn-secondary btn-xs" disabled={updating}
-                              onClick={() => handleChangeItemQty(prod.id, -1)}>-</button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-xs"
+                              disabled={updating}
+                              onClick={() => handleChangeItemQty(prod.id, -1)}
+                            >
+                              -
+                            </button>
                           )}
                           <span>{prod.quantity ?? 1}</span>
                           {isManager && (
-                            <button type="button" className="btn btn-secondary btn-xs" disabled={updating}
-                              onClick={() => handleChangeItemQty(prod.id, 1)}>+</button>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-xs"
+                              disabled={updating}
+                              onClick={() => handleChangeItemQty(prod.id, 1)}
+                            >
+                              +
+                            </button>
                           )}
                         </div>
                       </td>
@@ -214,8 +243,12 @@ export function CartDetailPage({ rate, isManager, onRequestManager }) {
                       <td><strong>{formatBRL(itemSubtotal, rate)}</strong></td>
                       <td>
                         {isManager ? (
-                          <button type="button" className="btn btn-danger btn-sm" disabled={updating}
-                            onClick={() => handleRemoveProduct(prod.id, prod.title)}>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            disabled={updating}
+                            onClick={() => handleRemoveProduct(prod.id, prod.title)}
+                          >
                             Estornar Item
                           </button>
                         ) : (
@@ -230,7 +263,7 @@ export function CartDetailPage({ rate, isManager, onRequestManager }) {
               </tbody>
               <tfoot>
                 <tr>
-                  <td colSpan="5">Total a Pagar (com descontos)</td>
+                  <td colSpan="6">Total a Pagar (com descontos)</td>
                   <td colSpan="2"><strong className="total-brl">{formatBRL(cartFinalTotal, rate)}</strong></td>
                 </tr>
               </tfoot>
@@ -243,13 +276,25 @@ export function CartDetailPage({ rate, isManager, onRequestManager }) {
             <div className="inline-fields">
               <div className="form-group">
                 <label htmlFor="putProductId">Codigo do Produto (1 a 194)</label>
-                <input id="putProductId" type="number" min="1" required value={productId}
-                  onChange={(e) => setProductId(e.target.value)} />
+                <input
+                  id="putProductId"
+                  type="number"
+                  min="1"
+                  required
+                  value={productId}
+                  onChange={(e) => setProductId(e.target.value)}
+                />
               </div>
               <div className="form-group">
                 <label htmlFor="putQuantity">Quantidade</label>
-                <input id="putQuantity" type="number" min="1" required value={quantity}
-                  onChange={(e) => setQuantity(e.target.value)} />
+                <input
+                  id="putQuantity"
+                  type="number"
+                  min="1"
+                  required
+                  value={quantity}
+                  onChange={(e) => setQuantity(e.target.value)}
+                />
               </div>
               <button type="submit" className="btn btn-primary" disabled={updating}>
                 {updating ? 'Registrando...' : 'Adicionar Produto'}
