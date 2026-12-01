@@ -11,10 +11,15 @@ export default function App() {
   const [rate, setRate] = useState(5.5);
   const [isManager, setIsManager] = useState(() => sessionStorage.getItem('supercart_is_manager') === 'true');
   const [isManagerModalOpen, setIsManagerModalOpen] = useState(false);
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
     getUsdToBrlRate().then(setRate);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   function handleAuthorizeManager() {
     setIsManager(true);
@@ -31,6 +36,8 @@ export default function App() {
       <Navbar
         rate={rate}
         isManager={isManager}
+        theme={theme}
+        onToggleTheme={() => setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light')}
         onOpenManagerModal={() => setIsManagerModalOpen(true)}
         onLogoutManager={handleLogoutManager}
       />

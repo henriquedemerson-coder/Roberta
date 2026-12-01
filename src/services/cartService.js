@@ -24,6 +24,10 @@ function writeStorage(key, value) {
   }
 }
 
+async function translateCarts(carts) {
+  return Promise.all(carts.map((cart) => translateCartResponse(cart)));
+}
+
 async function handleResponse(response) {
   const data = await response.json();
   if (!response.ok) {
@@ -50,10 +54,11 @@ export const cartService = {
       .map((cart) => updated[cart.id] || cart);
 
     const activeCreated = created.filter((cart) => !deleted.includes(Number(cart.id)));
+    const carts = await translateCarts([...activeCreated, ...serverCarts]);
 
     return {
       ...data,
-      carts: [...activeCreated, ...serverCarts],
+      carts,
     };
   },
 
@@ -87,10 +92,11 @@ export const cartService = {
       (cart) =>
         Number(cart.userId) === Number(userId) && !deleted.includes(Number(cart.id))
     );
+    const carts = await translateCarts([...userCreatedCarts, ...serverCarts]);
 
     return {
       ...data,
-      carts: [...userCreatedCarts, ...serverCarts],
+      carts,
     };
   },
 

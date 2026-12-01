@@ -8,7 +8,63 @@
   --danger: #dc2626;
   --danger-hover: #b91c1c;
   --border: #cbd5e1;
+  --surface-secondary: #e2e8f0;
+  --surface-secondary-hover: #cbd5e1;
+  --surface-subtle: #f1f5f9;
+  --badge-bg: #dbeafe;
+  --badge-text: #1e40af;
+  --positive: #15803d;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --error-border: #f87171;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --success-border: #4ade80;
+  --result-bg: #ecfdf5;
+  --result-border: #34d399;
+  --notice-bg: #fffbeb;
+  --notice-border: #fcd34d;
+  --notice-text: #92400e;
+  --demo-bg: #eff6ff;
+  --demo-text: #1e40af;
+  --navbar-bg: #0f172a;
+  --navbar-text: #ffffff;
   --radius: 8px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b1220;
+  --surface: #111c2f;
+  --text: #e5e7eb;
+  --muted: #a3b3c5;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --border: #334155;
+  --surface-secondary: #1e293b;
+  --surface-secondary-hover: #334155;
+  --surface-subtle: #172334;
+  --badge-bg: #1e3a5f;
+  --badge-text: #bfdbfe;
+  --positive: #4ade80;
+  --error-bg: #451a1a;
+  --error-text: #fecaca;
+  --error-border: #7f1d1d;
+  --success-bg: #123923;
+  --success-text: #bbf7d0;
+  --success-border: #166534;
+  --result-bg: #123923;
+  --result-border: #166534;
+  --notice-bg: #3f2a0b;
+  --notice-border: #92400e;
+  --notice-text: #fde68a;
+  --demo-bg: #172554;
+  --demo-text: #bfdbfe;
+  --navbar-bg: #030712;
+  --navbar-text: #f8fafc;
+  color-scheme: dark;
 }
 
 * {
@@ -40,8 +96,8 @@ select:focus-visible {
 
 /* Navbar */
 .navbar {
-  background-color: var(--text);
-  color: #fff;
+  background-color: var(--navbar-bg);
+  color: var(--navbar-text);
   padding: 1rem 0;
 }
 
@@ -129,6 +185,8 @@ select {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 1rem;
+  background-color: var(--surface);
+  color: var(--text);
 }
 
 .filter-actions,
@@ -183,12 +241,12 @@ select {
 }
 
 .btn-secondary {
-  background-color: #e2e8f0;
+  background-color: var(--surface-secondary);
   color: var(--text);
 }
 
 .btn-secondary:hover {
-  background-color: #cbd5e1;
+  background-color: var(--surface-secondary-hover);
 }
 
 .btn-danger {
@@ -230,8 +288,8 @@ select {
 }
 
 .badge {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--badge-bg);
+  color: var(--badge-text);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -256,7 +314,7 @@ select {
 }
 
 .card-metrics dd.highlight {
-  color: #15803d;
+  color: var(--positive);
 }
 
 .card-actions {
@@ -290,7 +348,7 @@ td {
 }
 
 tfoot td {
-  background-color: #f1f5f9;
+  background-color: var(--surface-subtle);
 }
 
 /* Alertas e Resultados */
@@ -305,15 +363,15 @@ tfoot td {
 }
 
 .alert-error {
-  background-color: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #f87171;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
 }
 
 .alert-success {
-  background-color: #dcfce7;
-  color: #166534;
-  border: 1px solid #4ade80;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
 }
 
 .alert-close {
@@ -325,8 +383,8 @@ tfoot td {
 }
 
 .result-box {
-  background: #ecfdf5;
-  border: 1px solid #34d399;
+  background: var(--result-bg);
+  border: 1px solid var(--result-border);
   border-radius: var(--radius);
   padding: 1.25rem;
 }
@@ -374,8 +432,8 @@ tfoot td {
 }
 
 .btn-locked {
-  background-color: #f1f5f9;
-  color: #475569;
+  background-color: var(--surface-subtle);
+  color: var(--muted);
   border: 1px dashed #94a3b8;
 }
 
@@ -403,7 +461,7 @@ tfoot td {
 
 .total-brl {
   font-size: 1.1rem;
-  color: #15803d;
+  color: var(--positive);
 }
 
 .manager-notice {
@@ -412,9 +470,9 @@ tfoot td {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  background-color: #fffbeb;
-  border: 1px solid #fcd34d;
-  color: #92400e;
+  background-color: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  color: var(--notice-text);
   padding: 0.85rem 1rem;
   border-radius: var(--radius);
   margin-bottom: 1.25rem;
@@ -445,8 +503,8 @@ tfoot td {
 }
 
 .demo-badge {
-  background-color: #eff6ff;
-  color: #1e40af;
+  background-color: var(--demo-bg);
+  color: var(--demo-text);
   padding: 0.4rem 0.75rem;
   border-radius: var(--radius);
   font-size: 0.85rem;

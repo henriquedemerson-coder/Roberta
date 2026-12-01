@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { formatBRL } from '../services/currencyService';
 
-export function Navbar({ rate, isManager, onOpenManagerModal, onLogoutManager }) {
+export function Navbar({ rate, isManager, theme, onToggleTheme, onOpenManagerModal, onLogoutManager }) {
   return (
     <header className="navbar">
       <div className="container navbar-content">
@@ -24,6 +24,14 @@ export function Navbar({ rate, isManager, onOpenManagerModal, onLogoutManager })
               </NavLink>
             </li>
           </ul>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={onToggleTheme}
+            aria-pressed={theme === 'dark'}
+          >
+            Ativar modo {theme === 'light' ? 'escuro' : 'claro'}
+          </button>
           {isManager ? (
             <button type="button" className="btn btn-manager-active" onClick={onLogoutManager}>
               Gerente Ativo (Bloquear)

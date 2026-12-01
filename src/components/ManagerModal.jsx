@@ -1,10 +1,62 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const VALID_MANAGER_CARDS = ['1234', 'ADMIN', 'GERENTE'];
 
 export function ManagerModal({ isOpen, onClose, onAuthorize }) {
   const [cardCode, setCardCode] = useState('');
   const [error, setError] = useState('');
+  const dialogRef = useRef(null);
+  const cardInputRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const previouslyFocused = document.activeElement;
+    cardInputRef.current?.focus();
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setError('');
+        setCardCode('');
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = Array.from(
+        dialogRef.current.querySelectorAll(
+          'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const focusIsInsideDialog = dialogRef.current.contains(document.activeElement);
+
+      if (event.shiftKey && (document.activeElement === firstElement || !focusIsInsideDialog)) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && (document.activeElement === lastElement || !focusIsInsideDialog)) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -35,7 +87,14 @@ export function ManagerModal({ isOpen, onClose, onAuthorize }) {
   }
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="manager-modal-title">
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="manager-modal-title"
+      ref={dialogRef}
+      tabIndex={-1}
+    >
       <div className="modal-card">
         <h2 id="manager-modal-title">Autorizacao do Gerente</h2>
         <p className="hint">
@@ -57,7 +116,7 @@ export function ManagerModal({ isOpen, onClose, onAuthorize }) {
               id="managerCardInput"
               type="password"
               placeholder="Digite 1234"
-              autoFocus
+              ref={cardInputRef}
               value={cardCode}
               onChange={(e) => setCardCode(e.target.value)}
             />
